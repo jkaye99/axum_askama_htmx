@@ -1,0 +1,15 @@
+<tr>
+  <td>{{person.id}}</td>
+  <td>{{person.username}}</td>
+  <td>{{person.created_at}}</td>
+  {%match person.updated_at%}
+    {%when Some (val) %}
+      <td>{{val}}</td>
+    {%when None%}
+      <td>None</td>
+  {%endmatch%}
+  <td >
+    <button hx-get="/users/{{person.id}}/edit">Edit</button>
+    <button hx-confirm="No reloads required" hx-delete="/users/{{person.id}}/delete">Delete</button>
+  </td>
+</tr>

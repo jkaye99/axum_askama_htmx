@@ -1,0 +1,15 @@
+<tr hx-trigger="cancel" class="editing" hx-get="/users/{{person.id}}/edit">
+  <td>{{person.id}}</td>
+  <td><input name="username" value="{{person.username}}"/></td>
+  <td>{{person.created_at}}</td>
+  {%match person.updated_at%}
+    {%when Some (val) %}
+      <td>{{val}}</td>
+    {%when None%}
+      <td>None</td>
+  {%endmatch%}
+  <td>
+    <button hx-get="/users/{{person.id}}">Cancel</button>
+    <button hx-put="/users/{{person.id}}/edit" hx-include="closest tr">Save</button>
+  </td>
+</tr>
